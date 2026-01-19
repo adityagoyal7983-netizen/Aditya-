@@ -1,0 +1,120 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial}
+body{
+  background:#05060f;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:-30%;
+  background:
+    radial-gradient(circle at 70% 20%, rgba(130,100,255,.35), transparent 40%),
+    radial-gradient(circle at 30% 80%, rgba(0,255,220,.25), transparent 45%);
+  animation:bgMove 18s infinite alternate;
+  z-index:-1;
+}
+@keyframes bgMove{to{transform:translateY(-120px)}}
+
+.nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:20px 30px;
+  display:flex;
+  justify-content:space-between;
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+.nav a{margin-left:20px;color:#ccc;text-decoration:none}
+.cta{background:#4f6cff;padding:8px 14px;border-radius:20px;color:#fff}
+
+.hero{
+  min-height:100vh;
+  padding:140px 24px;
+  position:relative;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:50%;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:conic-gradient(#7b6cff,#00ffe1,#7b6cff);
+  filter:blur(50px);
+  opacity:.7;
+}
+.hero-text{max-width:520px}
+.hero h1{
+  font-size:3rem;
+  line-height:1.1;
+}
+.hero h1 span{color:#6cf}
+.hero button{
+  margin-top:20px;
+  padding:14px 22px;
+  border:none;
+  background:#6cf;
+  color:#000;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.charts{padding:80px 24px}
+.bars div{margin:20px 0}
+.bar{
+  height:10px;
+  border-radius:10px;
+  background:#222;
+  overflow:hidden;
+}
+.bar::after{
+  content:"";
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#6cf,#7b6cff);
+  animation:grow 2s forwards;
+}
+.b1::after{width:85%}
+.b2::after{width:70%}
+.b3::after{width:90%}
+@keyframes grow{from{width:0}}
+
+.services{padding:80px 24px}
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.card{
+  background:rgba(255,255,255,.05);
+  padding:30px;
+  border-radius:16px;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px)}
+
+.testimonials{padding:80px 24px;text-align:center}
+
+.booking{padding:80px 24px}
+.booking input,textarea{
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+}
+.booking button{
+  width:100%;
+  padding:14px;
+  background:#25d366;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+}
+
+.contact{padding:60px 24px;text-align:center;color:#ccc}
+footer{text-align:center;padding:20px;color:#555}
